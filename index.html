@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Zaki ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --pink-bg: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.4);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--pink-bg);
+            overflow: hidden; /* Keeps floating items contained */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #4a4a4a;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            z-index: 10;
+            position: relative;
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        /* Interactive Sections */
+        .interactive-section {
+            margin-bottom: 2rem;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 1rem;
+            border-radius: 15px;
+        }
+
+        /* Wobbling Surprise Box */
+        #surprise-box {
+            font-size: 4rem;
+            cursor: pointer;
+            display: inline-block;
+            user-select: none;
+            transition: transform 0.2s;
+        }
+
+        .wobble {
+            animation: wobble-anim 1s infinite;
+        }
+
+        @keyframes wobble-anim {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-10deg) scale(1.1); }
+            50% { transform: rotate(10deg) scale(1.1); }
+            75% { transform: rotate(-5deg) scale(1.1); }
+        }
+
+        /* The Love Jar */
+        #love-jar {
+            font-size: 4rem;
+            cursor: pointer;
+            display: inline-block;
+            user-select: none;
+            transition: transform 0.2s;
+        }
+        
+        #love-jar:active {
+            transform: scale(0.9);
+        }
+
+        .fade-text {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #c2185b;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        /* Multi-Stage Animations (Stickers) */
+        .stickers {
+            display: flex;
+            justify-content: space-around;
+            font-size: 2.5rem;
+            margin-top: 1rem;
+        }
+
+        .sway { animation: sway-anim 3s ease-in-out infinite; }
+        .bounce { animation: bounce-anim 2s ease-in-out infinite; }
+        .sway-reverse { animation: sway-anim 3.5s ease-in-out infinite reverse; }
+
+        @keyframes sway-anim {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            50% { transform: translateX(15px) rotate(15deg); }
+        }
+
+        @keyframes bounce-anim {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Floating Items Background */
+        .floating-item {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1;
+            animation: float-up linear forwards;
+            opacity: 0.7;
+        }
+
+        @keyframes float-up {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Heart Trail */
+        .trail-heart {
+            position: absolute;
+            pointer-events: none;
+            font-size: 1.2rem;
+            z-index: 20;
+            animation: fade-out-up 1s ease-out forwards;
+        }
+
+        @keyframes fade-out-up {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-30px) scale(1.5); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glass-card">
+        <h1>I love you Zaki very much</h1>
+        <div class="subtitle">I'm always there for you. ❤️</div>
+
+        <div class="interactive-section">
+            <div id="surprise-box" class="wobble">🎁</div>
+            <p style="margin-top: 5px; font-size: 0.9rem;">Tap the box for a surprise!</p>
+        </div>
+
+        <div class="interactive-section">
+            <div id="love-jar">🍯✨</div>
+            <p style="margin-top: 5px; font-size: 0.9rem;">Tap the jar to see why I love you</p>
+            <div id="reason-text" class="fade-text">You mean everything to me!</div>
+        </div>
+
+        <div class="stickers">
+            <div class="sway">🫂</div>
+            <div class="bounce">💖</div>
+            <div class="sway-reverse">🧸</div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. Corner Confetti & Surprise Box ---
+        const surpriseBox = document.getElementById('surprise-box');
+        
+        surpriseBox.addEventListener('click', () => {
+            // Stop wobbling once opened
+            surpriseBox.classList.remove('wobble');
+            surpriseBox.innerText = '💝'; // Changes icon when opened
+
+            // Shoot confetti from left corner
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { x: 0, y: 1 },
+                colors: ['#ff9a9e', '#fecfef', '#ffffff', '#d81b60']
+            });
+
+            // Shoot confetti from right corner
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { x: 1, y: 1 },
+                colors: ['#ff9a9e', '#fecfef', '#ffffff', '#d81b60']
+            });
+        });
+
+        // --- 2. The Love Jar ---
+        const reasons = [
+            "Your smile brightens my darkest days. ☀️",
+            "You always know how to make me laugh. 😂",
+            "I love how hard you work and your passion. 💪",
+            "Your hugs are my favorite safe place. 🫂",
+            "You are my biggest supporter. 🌟",
+            "I love the way your eyes look when you're happy. ✨",
+            "Because you are exactly who you are. ❤️"
+        ];
+        
+        const loveJar = document.getElementById('love-jar');
+        const reasonText = document.getElementById('reason-text');
+        let reasonIndex = 0;
+
+        loveJar.addEventListener('click', () => {
+            // Fade out smoothly
+            reasonText.style.opacity = 0;
+            
+            setTimeout(() => {
+                // Change text and fade back in
+                reasonText.innerText = reasons[reasonIndex];
+                reasonText.style.opacity = 1;
+                
+                // Cycle to the next reason
+                reasonIndex = (reasonIndex + 1) % reasons.length;
+            }, 500); // 500ms matches the CSS transition time
+        });
+
+        // --- 3. Diverse Floating Items (Background) ---
+        const items = ['🌸', '✨', '💖', '🤍', '🫧'];
+        
+        function createFloatingItem() {
+            const item = document.createElement('div');
+            item.classList.add('floating-item');
+            item.innerText = items[Math.floor(Math.random() * items.length)];
+            
+            // Randomize position, size, and duration
+            item.style.left = Math.random() * 100 + 'vw';
+            item.style.fontSize = (Math.random() * 1.5 + 0.5) + 'rem';
+            item.style.animationDuration = (Math.random() * 5 + 5) + 's'; // 5 to 10 seconds
+            
+            document.body.appendChild(item);
+            
+            // Remove item after animation finishes
+            setTimeout(() => {
+                item.remove();
+            }, 10000);
+        }
+
+        // Create a new floating item every 400ms
+        setInterval(createFloatingItem, 400);
+
+        // --- 4. The Heart Trail ---
+        function createTrailHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.classList.add('trail-heart');
+            heart.innerText = '💕';
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 1000);
+        }
+
+        // Listen for mouse movement
+      
